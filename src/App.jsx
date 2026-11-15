@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from "react";
 import "./App.css";
+import "./Leadership.css";
 import Contact from "./Contact";
 
 /* =========================================
@@ -13,13 +15,11 @@ const skills = [
   },
   {
     title: "Data Analytics",
-    items:
-      "Data cleaning, analysis, visualisation, statistical modelling and reporting",
+    items: "Data cleaning, analysis, visualisation, statistical modelling and reporting",
   },
   {
     title: "Automation",
-    items:
-      "Python scripting, spreadsheet macros and workflow automation",
+    items: "Python scripting, spreadsheet macros and workflow automation",
   },
   {
     title: "Data & Productivity Tools",
@@ -281,7 +281,6 @@ function ProjectCard({ project, onOpen }) {
       </div>
 
       <h3>{project.title}</h3>
-
       <p>{project.description}</p>
 
       <div className="project-tags">
@@ -323,7 +322,6 @@ function ProjectModal({ project, onClose }) {
     };
 
     const previousOverflow = document.body.style.overflow;
-
     document.body.style.overflow = "hidden";
 
     window.addEventListener("keydown", handleEscape);
@@ -710,31 +708,218 @@ function App() {
 
         {/* LEADERSHIP */}
 
-        <section className="section" id="leadership">
+        <section className="section leadership-section" id="leadership">
           <SectionHeading
-            eyebrow="BEYOND TECHNOLOGY"
-            title="Leadership & Community"
+            eyebrow="LEADERSHIP, TECHNOLOGY & PUBLIC SERVICE"
+            title="Leadership & Community Impact"
           />
 
-          <article className="leadership-card">
-            <h3>Youth Leader</h3>
+          <div className="leadership-intro">
+            <p className="leadership-tagline">
+              Leading with purpose. Building with technology. Creating impact.
+            </p>
+            <p>
+              I am passionate about technology, strategic communication,
+              youth empowerment and community development. My leadership
+              journey brings together executive responsibility, civic
+              engagement, academic representation and service.
+            </p>
+          </div>
 
-            <h4>
-              Africa's Young Leaders Association (AYLA)
-            </h4>
+          <div className="leadership-pillars">
+            <article className="leadership-pillar">
+              <span className="leadership-pillar-number">01</span>
+              <h3>Technology & Innovation</h3>
+              <p>Building and guiding practical digital solutions.</p>
+            </article>
 
-            <ul>
-              <li>
-                Coordinated student and community technology initiatives.
-              </li>
-              <li>
-                Mentored peers in data tools and digital skills.
-              </li>
-              <li>
-                Contributed to youth-focused programmes and initiatives.
-              </li>
-            </ul>
-          </article>
+            <article className="leadership-pillar">
+              <span className="leadership-pillar-number">02</span>
+              <h3>Strategic Communication</h3>
+              <p>Supporting organisational communication and public relations.</p>
+            </article>
+
+            <article className="leadership-pillar">
+              <span className="leadership-pillar-number">03</span>
+              <h3>Youth Leadership</h3>
+              <p>Encouraging youth participation, representation and development.</p>
+            </article>
+
+            <article className="leadership-pillar">
+              <span className="leadership-pillar-number">04</span>
+              <h3>Community Service</h3>
+              <p>Contributing to collaboration and community initiatives.</p>
+            </article>
+          </div>
+
+          <div className="leadership-roles-heading">
+            <p className="eyebrow">POSITIONS OF RESPONSIBILITY</p>
+            <h3>My Leadership Journey</h3>
+            <p>
+              A collection of executive, technology, youth, civic and academic
+              leadership roles.
+            </p>
+          </div>
+
+          <div className="leadership-grid">
+            <article className="leadership-card leadership-featured">
+              <div className="leadership-card-top">
+                <span className="leadership-number">01</span>
+                <span className="leadership-period">Executive Leadership</span>
+              </div>
+
+              <p className="leadership-category">EXECUTIVE & TECHNOLOGY</p>
+
+              <h3>
+                Executive Director of Communications & Public Relations
+                and Chief Technology Officer (CTO)
+              </h3>
+
+              <h4>Africa's Young Leaders Association (AYLA)</h4>
+
+              <p>
+                Serving in executive communications and technology leadership,
+                bringing together organisational communication, public
+                relations and digital strategy.
+              </p>
+
+              <ul>
+                <li>Providing leadership in communications and public relations.</li>
+                <li>Guiding technology initiatives and digital development.</li>
+                <li>Supporting the organisation's programmes and digital presence.</li>
+              </ul>
+            </article>
+
+            <article className="leadership-card">
+              <div className="leadership-card-top">
+                <span className="leadership-number">02</span>
+                <span className="leadership-period">Technology Leadership</span>
+              </div>
+
+              <p className="leadership-category">TECHNOLOGY & INNOVATION</p>
+              <h3>Chief Technology Officer (CTO)</h3>
+              <h4>Canopy of Grace Foundation</h4>
+
+              <p>
+                Contributing technology leadership to a foundation focused on
+                community impact and social development.
+              </p>
+
+              <ul>
+                <li>Providing technology direction and support.</li>
+                <li>Supporting digital platforms and technology initiatives.</li>
+                <li>Contributing to the foundation's digital development.</li>
+              </ul>
+            </article>
+
+            <article className="leadership-card">
+              <div className="leadership-card-top">
+                <span className="leadership-number">03</span>
+                <span className="leadership-period">Youth Leadership</span>
+              </div>
+
+              <p className="leadership-category">FAITH & COMMUNITY</p>
+              <h3>Youths Chairperson</h3>
+              <h4>Revival Springs Joy of Love Church</h4>
+
+              <p>
+                Serving in youth leadership, with a focus on participation,
+                coordination, fellowship and the development of young people.
+              </p>
+
+              <ul>
+                <li>Representing and supporting the youth community.</li>
+                <li>Encouraging youth participation and teamwork.</li>
+                <li>Supporting youth activities and engagement.</li>
+              </ul>
+            </article>
+
+            <article className="leadership-card">
+              <div className="leadership-card-top">
+                <span className="leadership-number">04</span>
+                <span className="leadership-period">2025</span>
+              </div>
+
+              <p className="leadership-category">CIVIC & POLITICAL ENGAGEMENT</p>
+              <h3>Youth MCA Aspirant – Ziwa La Ng'ombe Ward</h3>
+              <h4>Jumuiya ya Vijana wa Pwani</h4>
+
+              <p>
+                Participated in youth-focused civic and political engagement
+                as an aspirant for youth representation in Ziwa La Ng'ombe Ward.
+              </p>
+
+              <ul>
+                <li>Promoting youth participation in civic leadership.</li>
+                <li>Advocating for youth voices and representation.</li>
+                <li>Engaging with community leadership conversations.</li>
+              </ul>
+            </article>
+
+            <article className="leadership-card">
+              <div className="leadership-card-top">
+                <span className="leadership-number">05</span>
+                <span className="leadership-period">Appointed</span>
+              </div>
+
+              <p className="leadership-category">YOUTH & COMMUNITY REPRESENTATION</p>
+              <h3>Appointed Liaison Board Member</h3>
+              <h4>Kabila la Vijana – Nyali Sub-County</h4>
+
+              <p>
+                Appointed to the liaison board, contributing to youth
+                representation, communication and coordination at sub-county level.
+              </p>
+
+              <ul>
+                <li>Supporting liaison and stakeholder communication.</li>
+                <li>Contributing to youth coordination and representation.</li>
+                <li>Encouraging collaboration on youth-related matters.</li>
+              </ul>
+            </article>
+
+            <article className="leadership-card">
+              <div className="leadership-card-top">
+                <span className="leadership-number">06</span>
+                <span className="leadership-period">2023 Cohort</span>
+              </div>
+
+              <p className="leadership-category">ACADEMIC LEADERSHIP</p>
+              <h3>Assistant Class Representative</h3>
+
+              <h4>
+                BSEE – 2023 Cohort, Technical University of Mombasa (TUM)
+              </h4>
+
+              <p>
+                Supporting student representation and class communication
+                within the BSEE 2023 cohort.
+              </p>
+
+              <ul>
+                <li>Assisting with class coordination.</li>
+                <li>Supporting communication among students.</li>
+                <li>Assisting in representing class matters.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div className="leadership-philosophy">
+            <p className="eyebrow">MY LEADERSHIP PHILOSOPHY</p>
+
+            <h3>
+              Leadership is not just about holding a position.
+              It is about service, responsibility and making a difference.
+            </h3>
+
+            <p>
+              I believe leadership should create opportunities, bring people
+              together and turn ideas into meaningful action. Through
+              technology, communication, civic participation and youth
+              engagement, I aim to contribute to positive and sustainable
+              community development.
+            </p>
+          </div>
         </section>
 
         {/* PERSONAL ATTRIBUTES */}
