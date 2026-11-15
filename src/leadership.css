@@ -241,3 +241,153 @@
     transform: none;
   }
 }
+
+/* =========================================
+   REMMY. — BOLD BRAND COLOUR OVERRIDE
+========================================= */
+
+.leadership-section {
+  color: #EAF1FA;
+}
+
+/* Intro */
+
+.leadership-intro,
+.leadership-roles-heading > p:last-child {
+  color: #B5C2D4;
+}
+
+.leadership-tagline {
+  color: #FFFFFF;
+}
+
+/* Leadership pillars */
+
+.leadership-pillar {
+  background: rgba(13, 31, 54, 0.92);
+  border: 1px solid rgba(8, 126, 139, 0.55);
+  color: #FFFFFF;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+}
+
+.leadership-pillar:hover {
+  border-color: #E63946;
+  box-shadow: 0 12px 35px rgba(230, 57, 70, 0.16);
+}
+
+.leadership-pillar-number {
+  color: #E63946;
+}
+
+.leadership-pillar h3 {
+  color: #FFFFFF;
+}
+
+.leadership-pillar p {
+  color: #B5C2D4;
+}
+
+/* Section headings */
+
+.leadership-roles-heading h3 {
+  color: #FFFFFF;
+}
+
+.leadership-roles-heading .eyebrow,
+.leadership-section .eyebrow {
+  color: #E63946;
+}
+
+/* Leadership cards */
+
+.leadership-grid .leadership-card {
+  background: rgba(13, 31, 54, 0.94);
+  border: 1px solid rgba(8, 126, 139, 0.5);
+  color: #EAF1FA;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.leadership-grid .leadership-featured {
+  background: linear-gradient(
+    145deg,
+    #102A83 0%,
+    #071426 75%
+  );
+  border: 1px solid #E63946;
+}
+
+.leadership-grid .leadership-card:hover {
+  border-color: #E63946;
+  box-shadow: 0 15px 38px rgba(230, 57, 70, 0.17);
+}
+
+.leadership-number {
+  color: #E63946;
+  font-size: 1.1rem;
+}
+
+.leadership-period {
+  background: rgba(8, 126, 139, 0.2);
+  border: 1px solid rgba(141, 225, 229, 0.35);
+  color: #8DE1E5;
+}
+
+.leadership-category {
+  color: #E63946;
+}
+
+.leadership-grid .leadership-card h3 {
+  color: #FFFFFF;
+}
+
+.leadership-grid .leadership-card h4 {
+  color: #8DE1E5;
+}
+
+.leadership-grid .leadership-card > p:not(.leadership-category) {
+  color: #B5C2D4;
+}
+
+.leadership-grid .leadership-card ul {
+  border-top-color: rgba(141, 225, 229, 0.2);
+}
+
+.leadership-grid .leadership-card li {
+  color: #EAF1FA;
+}
+
+.leadership-grid .leadership-card li::before {
+  color: #E63946;
+}
+
+/* Leadership philosophy */
+
+.leadership-philosophy {
+  background: linear-gradient(
+    135deg,
+    #102A83,
+    #071426
+  );
+  border: 1px solid #087E8B;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.leadership-philosophy h3 {
+  color: #FFFFFF;
+}
+
+.leadership-philosophy > p:last-child {
+  color: #B5C2D4;
+}
+
+.leadership-philosophy .eyebrow {
+  color: #E63946;
+}
+
+/* Responsive colour consistency */
+
+@media (max-width: 640px) {
+  .leadership-grid .leadership-card {
+    background: rgba(13, 31, 54, 0.96);
+  }
+}
