@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import "./App.css";
-import "./Leadership.css";
+import "./leadership.css";
 import Contact from "./Contact";
 
 /* =========================================
