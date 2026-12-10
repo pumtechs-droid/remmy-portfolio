@@ -1,32 +1,7 @@
-
 import { useState } from "react";
+import { contact, socialLinks } from "./portfolioData";
+import { institutionalLinks } from "./institutionalLinks";
 import "./Contact.css";
-
-const CONTACT = {
-  email: "nyamwayaremmy97@gmail.com",
-  phone: "+254791128065",
-  whatsapp: "https://wa.me/254791128065",
-  formspree: "https://formspree.io/f/maeoyonr",
-};
-
-const socials = [
-  {
-    name: "X",
-    url: "https://x.com/Pumtechs",
-  },
-  {
-    name: "Facebook",
-    url: "https://www.facebook.com/yulezekwecheedozzie",
-  },
-  {
-    name: "LinkedIn",
-    url: "https://www.linkedin.com/in/pumtechs/",
-  },
-  {
-    name: "GitHub",
-    url: "https://github.com/pumtechs-droid",
-  },
-];
 
 export default function Contact() {
   const [status, setStatus] = useState("idle");
@@ -34,30 +9,34 @@ export default function Contact() {
 
   async function handleSubmit(event) {
     event.preventDefault();
-
     const form = event.currentTarget;
 
     if (!form.reportValidity()) return;
+
+    const formData = new FormData(form);
+    if (formData.get("_gotcha")) {
+      setStatus("blocked");
+      return;
+    }
 
     setStatus("sending");
     setErrorMessage("");
 
     try {
-      const response = await fetch(CONTACT.formspree, {
+      const response = await fetch(contact.formEndpoint, {
         method: "POST",
-        body: new FormData(form),
-        headers: {
-          Accept: "application/json",
-        },
+        body: formData,
+        headers: { Accept: "application/json" },
       });
 
-      const result = await response.json().catch(() => ({}));
-
       if (!response.ok) {
-        const message =
-          result.errors?.map((item) => item.message).join(", ") ||
-          "Your message could not be sent. Please try again.";
-
+        let message = `The message service returned an error (${response.status}).`;
+        if (response.headers.get("content-type")?.includes("application/json")) {
+          const result = await response.json();
+          if (Array.isArray(result.errors) && result.errors.length > 0) {
+            message = result.errors.map((item) => item.message).join(", ");
+          }
+        }
         throw new Error(message);
       }
 
@@ -66,114 +45,58 @@ export default function Contact() {
     } catch (error) {
       setStatus("error");
       setErrorMessage(
-        error.message ||
-          "Something went wrong. Please email me directly."
+        error instanceof Error
+          ? error.message
+          : "The message could not be sent. Please try again later.",
       );
     }
   }
 
   return (
-    <section className="contact-section" id="contact">
-      <div className="contact-container">
-
-        <div className="contact-intro">
-          <span className="contact-eyebrow">
-            GET IN TOUCH
-          </span>
-
-          <h2>
-            Let's create something
-            <span> meaningful.</span>
-          </h2>
-
-          <p className="contact-description">
-            Have a project, opportunity, collaboration or idea
-            you'd like to discuss? I'd love to hear from you.
-            Let's connect and explore how we can work together.
+    <section className="contact-section content-section section-alt section-anchor" id="contact">
+      <div className="page-container contact-container">
+        <div className="contact-copy">
+          <SectionHeading
+            eyebrow="08 — CONTACT"
+            title="Start a conversation"
+            description="For employment, consultancy, research collaborations, and project opportunities, send a message."
+          />
+          <p>
+            I welcome thoughtful conversations about technology, data,
+            research, and ways to build useful digital solutions.
+          </p>
+          <p className="contact-email-note">
+            Public email:{" "}
+            {contact.email || "available on request; address pending confirmation"}
           </p>
 
-          <div className="contact-details">
-
-            <a
-              href={`mailto:${CONTACT.email}`}
-              className="contact-detail"
-            >
-              <span className="contact-icon">✉</span>
-              <span>
-                <small>Email me</small>
-                <strong>{CONTACT.email}</strong>
-              </span>
-            </a>
-
-            <a
-              href={`tel:${CONTACT.phone}`}
-              className="contact-detail"
-            >
-              <span className="contact-icon">☎</span>
-              <span>
-                <small>Call me</small>
-                <strong>+254 791 128 065</strong>
-              </span>
-            </a>
-
-            <a
-              href={CONTACT.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-detail"
-            >
-              <span className="contact-icon">◉</span>
-              <span>
-                <small>WhatsApp</small>
-                <strong>Start a conversation</strong>
-              </span>
-            </a>
-
-          </div>
-
-          <div className="contact-social-area">
-            <h3>Connect with me</h3>
-
-            <div className="contact-socials">
-              {socials.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visit my ${social.name} profile`}
-                >
-                  {social.name}
-                  <span>↗</span>
-                </a>
-              ))}
-            </div>
+          <div className="contact-socials" aria-label="Professional profiles">
+            {socialLinks.map((social) => (
+              <a
+                href={social.url}
+                key={social.label}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {social.label} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
           </div>
         </div>
 
         <div className="contact-form-card">
-          <div className="contact-form-heading">
-            <span>LET'S TALK</span>
-            <h3>Send me a message</h3>
-            <p>
-              Fill in the details below and I'll get back to you.
-            </p>
-          </div>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <div className="contact-form-heading">
+              <p className="eyebrow">MESSAGE FORM</p>
+              <h3>Send an enquiry</h3>
+            </div>
 
-          <form
-            className="contact-form"
-            onSubmit={handleSubmit}
-          >
             <div className="contact-field">
-              <label htmlFor="contact-name">
-                Your name
-              </label>
-
+              <label htmlFor="contact-name">Name</label>
               <input
                 id="contact-name"
-                type="text"
                 name="name"
-                placeholder="Enter your full name"
+                type="text"
                 autoComplete="name"
                 minLength={2}
                 maxLength={100}
@@ -183,15 +106,11 @@ export default function Contact() {
             </div>
 
             <div className="contact-field">
-              <label htmlFor="contact-email">
-                Email address
-              </label>
-
+              <label htmlFor="contact-email">Email</label>
               <input
                 id="contact-email"
-                type="email"
                 name="email"
-                placeholder="you@example.com"
+                type="email"
                 autoComplete="email"
                 maxLength={150}
                 required
@@ -200,15 +119,11 @@ export default function Contact() {
             </div>
 
             <div className="contact-field">
-              <label htmlFor="contact-subject">
-                Subject
-              </label>
-
+              <label htmlFor="contact-subject">Subject</label>
               <input
                 id="contact-subject"
-                type="text"
                 name="subject"
-                placeholder="What would you like to discuss?"
+                type="text"
                 maxLength={150}
                 required
                 disabled={status === "sending"}
@@ -216,15 +131,11 @@ export default function Contact() {
             </div>
 
             <div className="contact-field">
-              <label htmlFor="contact-message">
-                Your message
-              </label>
-
+              <label htmlFor="contact-message">Message</label>
               <textarea
                 id="contact-message"
                 name="message"
                 rows={5}
-                placeholder="Tell me about your project, idea or enquiry..."
                 minLength={10}
                 maxLength={5000}
                 required
@@ -232,64 +143,66 @@ export default function Contact() {
               />
             </div>
 
-            <input
-              type="text"
-              name="_gotcha"
-              className="contact-honeypot"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-            />
+            <div className="contact-honeypot" aria-hidden="true">
+              <label htmlFor="contact-website">Leave this field empty</label>
+              <input
+                id="contact-website"
+                name="_gotcha"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
 
             <button
+              className="button button-primary contact-submit"
               type="submit"
-              className="contact-submit"
               disabled={status === "sending"}
             >
-              {status === "sending"
-                ? "Sending your message..."
-                : "Send Message"}
-              {status !== "sending" && <span>→</span>}
+              {status === "sending" ? "Sending…" : "Send message"}
+              {status !== "sending" && <span aria-hidden="true">↗</span>}
             </button>
 
             {status === "success" && (
-              <div
-                className="contact-feedback success"
-                role="status"
-                aria-live="polite"
-              >
-                <strong>Message sent successfully!</strong>
-                <p>
-                  Thank you for reaching out. I'll get back
-                  to you as soon as possible.
-                </p>
-              </div>
+              <p className="form-feedback is-success" role="status">
+                Message sent. Thank you for getting in touch.
+              </p>
             )}
-
+            {status === "blocked" && (
+              <p className="form-feedback is-error" role="status">
+                This submission was flagged as spam and was not sent.
+              </p>
+            )}
             {status === "error" && (
-              <div
-                className="contact-feedback error"
-                role="alert"
-              >
-                <strong>Message not sent</strong>
-                <p>{errorMessage}</p>
-                <p>
-                  You can also contact me at{" "}
-                  <a href={`mailto:${CONTACT.email}`}>
-                    {CONTACT.email}
-                  </a>.
-                </p>
-              </div>
+              <p className="form-feedback is-error" role="alert">
+                Message not sent: {errorMessage}
+              </p>
             )}
-
             <p className="contact-privacy">
-              Your information will only be used to respond
-              to your enquiry.
+              The form is processed by{" "}
+              <a
+                className="site-link"
+                href={institutionalLinks.formspree.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Formspree ↗
+              </a>
+              . Details are used to respond to your enquiry.
             </p>
           </form>
         </div>
-
       </div>
     </section>
+  );
+}
+
+function SectionHeading({ eyebrow, title, description }) {
+  return (
+    <div className="section-heading">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      {description && <p className="section-description">{description}</p>}
+    </div>
   );
 }
