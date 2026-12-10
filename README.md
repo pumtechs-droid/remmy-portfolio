@@ -16,10 +16,10 @@ npm run lint
 npm run build
 ```
 
-The production files are written to `dist/`. Vercel production builds use
-Vercel's assigned deployment URL for canonical metadata, sitemap, and
-`robots.txt`. For other hosting providers, set the confirmed production origin
-before building:
+The production files are written to `dist/`. Vercel production builds use the
+project's production domain for canonical metadata, sitemap, and `robots.txt`
+(with the deployment URL as a fallback). For other hosting providers, set the
+confirmed production origin before building:
 
 ```powershell
 $env:SITE_URL = "https://your-confirmed-domain.example/"

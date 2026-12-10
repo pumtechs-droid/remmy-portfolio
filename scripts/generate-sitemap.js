@@ -3,9 +3,12 @@ import { resolve } from "node:path";
 
 const distDirectory = resolve("dist");
 const robotsPath = resolve(distDirectory, "robots.txt");
+const vercelProductionHost =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+  (process.env.VERCEL_ENV === "production" && process.env.VERCEL_URL);
 const vercelProductionUrl =
-  process.env.VERCEL_ENV === "production" && process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
+  process.env.VERCEL_ENV === "production" && vercelProductionHost
+    ? `https://${vercelProductionHost}`
     : undefined;
 const siteUrl = process.env.SITE_URL || vercelProductionUrl;
 
