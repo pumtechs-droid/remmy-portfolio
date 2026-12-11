@@ -3,6 +3,30 @@ export const institutionalLinks = {
     name: "E-SERVICE HUB & DIGITAL CYBER",
     url: "https://eservice-web.vercel.app/",
   },
+  worldQuantBrain: {
+    name: "WorldQuant BRAIN",
+    url: "https://www.worldquant.com/brain/",
+  },
+  technicalUniversityOfMombasa: {
+    name: "Technical University of Mombasa",
+    url: "https://www.tum.ac.ke/",
+  },
+  kenyaPower: {
+    name: "Kenya Power & Lighting Company Plc",
+    url: "https://kplc.co.ke/",
+  },
+  revivalSpringsJoyOfLoveChurch: {
+    name: "Revival Springs Joy of Love Church",
+    url: null,
+  },
+  jumuiyaYaVijanaWaPwani: {
+    name: "Jumuiya ya Vijana wa Pwani",
+    url: null,
+  },
+  kabilaLaVijanaNyali: {
+    name: "Kabila la Vijana – Nyali Sub-County",
+    url: null,
+  },
   helb: {
     name: "Higher Education Loans Board (HELB)",
     url: "https://www.helb.co.ke/",
@@ -38,7 +62,7 @@ export const institutionalLinks = {
   },
   homeOfResearch: {
     name: "Home of Research",
-    url: "https://homeofresearchpub.com/",
+    url: "https://www.homeofresearchpub.com/",
     linkedin: "https://www.linkedin.com/company/home-of-research/",
   },
   kectil: {
@@ -54,8 +78,8 @@ export const institutionalLinks = {
     url: "https://www.uopeople.edu/",
   },
   repairerChristianHighSchool: {
-    name: "Repairer Christian High School",
-    url: null,
+    name: "Repairer Christian School",
+    url: "https://repairerchristianschool.com/",
   },
   africaYoungLeadersAssociation: {
     name: "Africa's Young Leaders Association",
